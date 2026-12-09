@@ -137,7 +137,7 @@ function formatPatchValue(key: string, value: unknown): string {
 		case "multiplier":
 			return `${value}×`;
 		default:
-			return `$${value}`;
+			return `¥${value}`;
 	}
 }
 

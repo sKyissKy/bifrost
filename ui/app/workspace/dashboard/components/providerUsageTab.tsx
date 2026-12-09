@@ -178,12 +178,20 @@ function ProviderUsageTabImpl({
 				totalLabel={t("labels.total")}
 				total={
 					providerCostTotal !== null ? (
-						<NumberFlow value={providerCostTotal} format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "USD" }} />
+						<NumberFlow
+							value={providerCostTotal}
+							format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "CNY", currencyDisplay: "narrowSymbol" }}
+						/>
 					) : undefined
 				}
 				totalTooltip={
 					providerCostTotal !== null
-						? providerCostTotal.toLocaleString(getLocale(), { style: "currency", currency: "USD", maximumFractionDigits: 6 })
+						? providerCostTotal.toLocaleString(getLocale(), {
+								style: "currency",
+								currency: "CNY",
+								currencyDisplay: "narrowSymbol",
+								maximumFractionDigits: 6,
+							})
 						: undefined
 				}
 				legend={

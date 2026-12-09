@@ -106,12 +106,20 @@ function MCPTabImpl({
 				totalLabel={t("labels.total")}
 				total={
 					mcpCostTotal !== null ? (
-						<NumberFlow value={mcpCostTotal} format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "USD" }} />
+						<NumberFlow
+							value={mcpCostTotal}
+							format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "CNY", currencyDisplay: "narrowSymbol" }}
+						/>
 					) : undefined
 				}
 				totalTooltip={
 					mcpCostTotal !== null
-						? mcpCostTotal.toLocaleString(getLocale(), { style: "currency", currency: "USD", maximumFractionDigits: 6 })
+						? mcpCostTotal.toLocaleString(getLocale(), {
+								style: "currency",
+								currency: "CNY",
+								currencyDisplay: "narrowSymbol",
+								maximumFractionDigits: 6,
+							})
 						: undefined
 				}
 				legend={

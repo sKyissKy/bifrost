@@ -908,7 +908,7 @@
 			"updated": "定价配置更新成功",
 			"updateFailed": "更新定价配置失败",
 			"ignoreProviderCost": "忽略供应商上报的费用",
-			"ignoreProviderCostHelp": "丢弃供应商在 usage 对象中返回的费用，改由 Bifrost 根据模型定价和定价覆盖计算。当供应商以自有单位（如积分或非美元货币）上报费用时请使用此项。没有定价或覆盖的模型将记为 $0。",
+			"ignoreProviderCostHelp": "丢弃供应商在 usage 对象中返回的费用，改由 Bifrost 根据模型定价和定价覆盖计算。当供应商以自有单位（如积分或非美元货币）上报费用时请使用此项。没有定价或覆盖的模型将记为 ¥0。",
 			"save": "保存定价配置"
 		},
 		"passthrough": {
@@ -1236,7 +1236,7 @@
 		"alignCalendar": "对齐到日历周期",
 		"alignCalendarHelp": "在每个周期开始时（例如每月 1 日）重置预算和速率限制，而不是从创建日期起滚动计算。按天、周、月、季度和年的单单位周期会与日历边界对齐。其他时长仍按滚动周期计算。",
 		"resetUsageTitle": "重置预算和速率限制用量？",
-		"resetUsageDescription": "启用日历对齐会将此虚拟密钥的预算用量重置为 <strong>$0.00</strong>，并将 token/请求速率限制计数器重置为 <strong>0</strong>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。这将在保存时生效。",
+		"resetUsageDescription": "启用日历对齐会将此虚拟密钥的预算用量重置为 <strong>¥0.00</strong>，并将 token/请求速率限制计数器重置为 <strong>0</strong>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。这将在保存时生效。",
 		"enableCalendarAlignment": "启用日历对齐",
 		"entityAssignment": "实体分配",
 		"assignmentType": "分配类型",
@@ -1547,7 +1547,7 @@
 		"requestTypes": "请求类型",
 		"selectRequestTypes": "选择请求类型…",
 		"pricingFields": "定价字段",
-		"usdPerUnit": "（每单位美元）",
+		"usdPerUnit": "（每单位人民币 CNY）",
 		"removeField": "移除字段",
 		"searchAllFields": "搜索全部定价字段…",
 		"noFieldsMatch": "没有字段匹配“{{search}}”",

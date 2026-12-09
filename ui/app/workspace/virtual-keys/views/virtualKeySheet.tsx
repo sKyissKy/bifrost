@@ -1000,7 +1000,8 @@ export default function VirtualKeySheet({ virtualKey, defaultOwner, onSave, onCa
 	const formatBudgetAmount = (value: number) =>
 		new Intl.NumberFormat(getLocale(), {
 			style: "currency",
-			currency: "USD",
+			currency: "CNY",
+			currencyDisplay: "narrowSymbol",
 			maximumFractionDigits: 2,
 		}).format(value);
 

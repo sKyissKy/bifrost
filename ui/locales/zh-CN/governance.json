@@ -50,7 +50,7 @@
 			"budgetLimits": "预算上限",
 			"updateAction": "更新客户",
 			"createAction": "创建客户",
-			"calendarAlignHelp": "启用日历对齐会将此客户的预算用量重置为 <bold0>$0.00</bold0>，并将 token/请求速率限制计数重置为 <bold1>0</bold1>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。此操作将在保存时生效。",
+			"calendarAlignHelp": "启用日历对齐会将此客户的预算用量重置为 <bold0>¥0.00</bold0>，并将 token/请求速率限制计数重置为 <bold1>0</bold1>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。此操作将在保存时生效。",
 			"limitsCheckFailed": "无法检查是什么在管控此客户的支出，因此暂时无法显示其预算和速率限制。"
 		},
 		"detail": {
@@ -107,7 +107,7 @@
 			"customerHelp": "分配给客户，或保持独立。",
 			"updateAction": "更新团队",
 			"createAction": "创建团队",
-			"calendarAlignHelp": "启用日历对齐会将此团队的预算用量重置为 <bold0>$0.00</bold0>，并将 token/请求速率限制计数重置为 <bold1>0</bold1>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。此操作将在保存时生效。"
+			"calendarAlignHelp": "启用日历对齐会将此团队的预算用量重置为 <bold0>¥0.00</bold0>，并将 token/请求速率限制计数重置为 <bold1>0</bold1>，然后将每个重置日期对齐到当前周期开始（例如日、周、月或年的开始）。用量重置无法撤销，但之后可以关闭日历对齐。此操作将在保存时生效。"
 		},
 		"actionsAria": "{{name}} 的团队操作"
 	},
@@ -461,18 +461,18 @@
 		"tokenResetRequired": "Token 重置周期为必填项",
 		"requestMaxLimit": "请求上限至少为 1",
 		"requestResetRequired": "请求重置周期为必填项",
-		"budgetMaxLimit": "预算上限必须大于 $0.01",
-		"budgetNMaxLimit": "预算 #{{n}} 上限必须大于 $0.01",
+		"budgetMaxLimit": "预算上限必须大于 ¥0.01",
+		"budgetNMaxLimit": "预算 #{{n}} 上限必须大于 ¥0.01",
 		"budgetNResetRequired": "预算 #{{n}} 重置周期为必填项",
 		"distinctResetDuration": "每项预算必须使用不同的重置周期",
 		"uniqueResetPeriod": "每项预算必须使用唯一的重置周期",
-		"budgetNLabel": "预算 #{{n}}：最高支出（USD）",
+		"budgetNLabel": "预算 #{{n}}：最高支出（CNY）",
 		"noBudgets": "暂无预算。点击「添加预算」以设置支出上限。",
 		"budgetDuration": "预算（{{duration}}）",
 		"noLimit": "无限制",
 		"reset": "重置",
 		"addBudgetButton": "添加预算",
-		"maximumSpend": "最大支出（美元）",
+		"maximumSpend": "最大支出（人民币 CNY）",
 		"noBudgetLimits": "尚未配置预算上限。",
 		"removeBudgetAria": "移除预算 {{number}}",
 		"duplicateResetPeriod": "重置周期重复；每条预算必须使用不同的周期。"

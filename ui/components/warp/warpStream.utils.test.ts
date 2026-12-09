@@ -431,11 +431,11 @@ describe("splitWarpAnswer", () => {
 });
 describe("formatWarpUsage", () => {
 	it("reports tokens and cost together", () => {
-		expect(formatWarpUsage({ total_tokens: 12345, cost: { total_cost: 0.42 } })).toBe("12,345 tokens · $0.42");
+		expect(formatWarpUsage({ total_tokens: 12345, cost: { total_cost: 0.42 } })).toBe("12,345 tokens · ¥0.42");
 	});
 
 	it("keeps a sub-cent cost visible", () => {
-		expect(formatWarpUsage({ total_tokens: 100, cost: { total_cost: 0.0012 } })).toBe("100 tokens · $0.0012");
+		expect(formatWarpUsage({ total_tokens: 100, cost: { total_cost: 0.0012 } })).toBe("100 tokens · ¥0.0012");
 	});
 
 	it("falls back to summing prompt and completion tokens", () => {
@@ -451,14 +451,14 @@ describe("formatWarpUsage", () => {
 describe("formatWarpUsage sub-cent costs", () => {
 	it("marks a positive cost below the display threshold", () => {
 		const label = formatWarpUsage({ total_tokens: 10, cost: { total_cost: 0.00001 } });
-		expect(label).not.toContain("$0.0000");
-		expect(label).toContain("<$0.0001");
+		expect(label).not.toContain("¥0.0000");
+		expect(label).toContain("<¥0.0001");
 	});
 
 	it("still shows costs the format can express", () => {
-		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 0.0012 } })).toContain("$0.0012");
-		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 0.0123 } })).toContain("$0.01");
-		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 1.5 } })).toContain("$1.50");
+		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 0.0012 } })).toContain("¥0.0012");
+		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 0.0123 } })).toContain("¥0.01");
+		expect(formatWarpUsage({ total_tokens: 10, cost: { total_cost: 1.5 } })).toContain("¥1.50");
 	});
 });
 
@@ -972,12 +972,12 @@ describe("parseWarpChartSpec", () => {
 
 describe("formatWarpChartValue", () => {
 	it.each([
-		["usd", 2.58, "$2.58"],
-		["usd", 0.0004, "$0.0004"],
-		// Below what four places show, a real cost is not rounded down to "$0.0000".
-		["usd", 0.00004, "<$0.0001"],
-		["usd", 0.0001, "$0.0001"],
-		["usd", 0, "$0"],
+		["usd", 2.58, "¥2.58"],
+		["usd", 0.0004, "¥0.0004"],
+		// Below what four places show, a real cost is not rounded down to "¥0.0000".
+		["usd", 0.00004, "<¥0.0001"],
+		["usd", 0.0001, "¥0.0001"],
+		["usd", 0, "¥0"],
 		["ms", 45000, "45.00s"],
 		["ms", 320.4, "320ms"],
 		["tokens", 956229, "956.2K"],

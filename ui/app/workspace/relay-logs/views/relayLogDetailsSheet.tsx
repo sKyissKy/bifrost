@@ -68,7 +68,7 @@ interface RelayLogDetailSheetProps {
 
 // Relay fees are tiny per call, so show them at the same precision the LLM sheet uses for
 // sidecar costs rather than formatCost's 2-4 dp rounding.
-export const formatCostPrecise = (value: number): string => `$${parseFloat(value.toFixed(6))}`;
+export const formatCostPrecise = (value: number): string => `¥${parseFloat(value.toFixed(6))}`;
 const usd = (v?: number | null) => (v === undefined || v === null ? null : formatCostPrecise(v));
 
 // The chat request type's colour on the LLM sheet (RequestTypeColors["chat.completion"]).

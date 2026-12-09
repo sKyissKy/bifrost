@@ -191,7 +191,10 @@ export function MCPMetricStrip({ stats, histogram, costHistogram, latencyHistogr
 						</>
 					}
 				>
-					<NumberFlow value={totalCost} format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "USD" }} />
+					<NumberFlow
+						value={totalCost}
+						format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "CNY", currencyDisplay: "narrowSymbol" }}
+					/>
 				</MetricSegment>
 			</MetricStripCard>
 		</div>

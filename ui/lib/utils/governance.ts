@@ -33,7 +33,7 @@ import { budgetOverrideFormSchema } from "@/lib/types/schemas";
 import { formatCompactNumber } from "./numbers";
 
 export function formatCurrency(dollars: number) {
-	return `$${dollars.toFixed(2)}`;
+	return `¥${dollars.toFixed(2)}`;
 }
 
 export interface BudgetOverrideFields {

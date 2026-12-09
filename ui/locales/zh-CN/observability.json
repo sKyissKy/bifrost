@@ -518,8 +518,8 @@
 				"webSearch": "网页搜索",
 				"avatar": "虚拟形象"
 			},
-			"costPerSecond": "≈ 每秒 {{value}}＄",
-			"costPer1k": "≈ 每 1k {{value}}＄",
+			"costPerSecond": "≈ 每秒 ¥{{value}}",
+			"costPer1k": "≈ 每 1k ¥{{value}}",
 			"decisionModelClassification": "决策模型分类",
 			"llmClassification": "LLM 分类",
 			"guardrailActions": {
@@ -974,8 +974,8 @@
 			"customers": "客户",
 			"businessUnits": "业务单元",
 			"projects": "项目",
-			"minCost": "最小 $",
-			"maxCost": "最大 $",
+			"minCost": "最小 ¥",
+			"maxCost": "最大 ¥",
 			"minimumCost": "最低费用",
 			"maximumCost": "最高费用",
 			"exactJobID": "精确作业 ID",

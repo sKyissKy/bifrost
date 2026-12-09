@@ -388,7 +388,7 @@ describe("safeguard logs", () => {
 		expect(safeguardStageLabel({ stage }, (key) => i18n.t(key, { ns: "observability" }))).toBe(label);
 	});
 	it("adds classifier costs only in the grouped view", () => {
-		expect(renderCell("cost", { safeguards: { requested: true } }, true)).toContain("$3");
-		expect(renderCell("cost", { safeguards: { requested: true } })).toContain("$1");
+		expect(renderCell("cost", { safeguards: { requested: true } }, true)).toContain("¥3");
+		expect(renderCell("cost", { safeguards: { requested: true } })).toContain("¥1");
 	});
 });

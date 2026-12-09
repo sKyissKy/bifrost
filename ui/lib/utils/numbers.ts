@@ -14,11 +14,12 @@ export function formatCompactNumber(value: number, maximumFractionDigits = 2): s
 }
 
 export function formatCurrencyNumber(value: number, maximumFractionDigits = 2): string {
-	if (!Number.isFinite(value)) return "$0";
+	if (!Number.isFinite(value)) return "¥0";
 	if (value !== 0 && Math.abs(value) < 0.01) {
 		return new Intl.NumberFormat(getLocale(), {
 			style: "currency",
-			currency: "USD",
+			currency: "CNY",
+			currencyDisplay: "narrowSymbol",
 			minimumFractionDigits: 4,
 			maximumFractionDigits: 4,
 		}).format(value);
@@ -26,7 +27,8 @@ export function formatCurrencyNumber(value: number, maximumFractionDigits = 2): 
 	return new Intl.NumberFormat(getLocale(), {
 		...COMPACT_NUMBER_FORMAT,
 		style: "currency",
-		currency: "USD",
+		currency: "CNY",
+		currencyDisplay: "narrowSymbol",
 		maximumFractionDigits,
 	}).format(value);
 }
@@ -35,15 +37,15 @@ const TOKEN_PRICE_MULTIPLIER = 1_000_000;
 export const DEFAULT_TOKEN_PRICE_MAX_FRACTION_DIGITS = 6;
 
 /**
- * Formats a raw per-token cost into a dollar-denominated per-1M rate string.
+ * Formats a raw per-token cost into a CNY-denominated per-1M rate string.
  * Uses the "en-US" locale to maintain predictable formatting across host environments.
  *
- * @param cost Raw cost per token (e.g. 7.5e-8 for $0.075 / 1M).
+ * @param cost Raw cost per token (e.g. 7.5e-8 for ¥0.075 / 1M).
  * @param maximumFractionDigits Maximum decimal places to display (defaults to 6).
- * @returns Formatted dollar price string.
+ * @returns Formatted CNY price string.
  */
 function formatTokenPriceValue(cost: number, maximumFractionDigits = DEFAULT_TOKEN_PRICE_MAX_FRACTION_DIGITS): string {
-	return `$${(cost * TOKEN_PRICE_MULTIPLIER).toLocaleString("en-US", {
+	return `¥${(cost * TOKEN_PRICE_MULTIPLIER).toLocaleString("en-US", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits,
 	})}`;

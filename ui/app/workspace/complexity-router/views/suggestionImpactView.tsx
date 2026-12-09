@@ -47,9 +47,12 @@ export default function SuggestionImpactView({ routerId, staged, minSimilarity, 
 	const number = (value: number) => new Intl.NumberFormat(getLocale()).format(value);
 	const percent = (value: number) => new Intl.NumberFormat(getLocale(), { style: "percent", maximumFractionDigits: 1 }).format(value);
 	const money = (value: number) =>
-		new Intl.NumberFormat(getLocale(), { style: "currency", currency: "USD", maximumFractionDigits: Math.abs(value) < 1 ? 4 : 2 }).format(
-			value,
-		);
+		new Intl.NumberFormat(getLocale(), {
+			style: "currency",
+			currency: "CNY",
+			currencyDisplay: "narrowSymbol",
+			maximumFractionDigits: Math.abs(value) < 1 ? 4 : 2,
+		}).format(value);
 	const signed = (value: number) => (value > 0 ? `+${number(value)}` : number(value));
 	const tierName = (tier: string) => (tier === UNMATCHED_TIER ? t("noMatchTier") : tierLabel(tier));
 	const days = data ? Math.max(1, Math.round(data.window_seconds / 86400)) : 0;

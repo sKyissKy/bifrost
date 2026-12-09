@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { getLocale } from "@/lib/i18n";
 
 function formatCost(dollars: number) {
-	return `$${dollars.toFixed(4)}`;
+	return `¥${dollars.toFixed(4)}`;
 }
 
 export interface ModelCatalogRow {

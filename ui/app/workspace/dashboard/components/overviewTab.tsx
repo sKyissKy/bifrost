@@ -222,12 +222,20 @@ function OverviewTabImpl({
 					totalLabel={t("labels.total")}
 					total={
 						costTotal !== null ? (
-							<NumberFlow value={costTotal} format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "USD" }} />
+							<NumberFlow
+								value={costTotal}
+								format={{ ...COMPACT_NUMBER_FORMAT, style: "currency", currency: "CNY", currencyDisplay: "narrowSymbol" }}
+							/>
 						) : undefined
 					}
 					totalTooltip={
 						costTotal !== null
-							? costTotal.toLocaleString(getLocale(), { style: "currency", currency: "USD", maximumFractionDigits: 6 })
+							? costTotal.toLocaleString(getLocale(), {
+									style: "currency",
+									currency: "CNY",
+									currencyDisplay: "narrowSymbol",
+									maximumFractionDigits: 6,
+								})
 							: undefined
 					}
 					legend={

@@ -94,7 +94,7 @@ export function SessionDetailsSheet({
 			},
 			{
 				label: t("logs.session.totalCost"),
-				value: `$${(sessionSummary?.total_cost || 0).toFixed(4)}`,
+				value: `¥${(sessionSummary?.total_cost || 0).toFixed(4)}`,
 			},
 			{
 				label: t("logs.session.totalTokens"),

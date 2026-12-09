@@ -4,8 +4,8 @@ import type { Relay, RelayUnitsMeasure, UsagePreview } from "@/lib/types/relays"
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
 
-/** A USD amount with up to six decimals and no trailing zeros: $0.016, $0.0015. */
-export const usd = (v: number) => `$${Number(v.toFixed(6))}`;
+/** A CNY amount with up to six decimals and no trailing zeros: ¥0.016, ¥0.0015. */
+export const usd = (v: number) => `¥${Number(v.toFixed(6))}`;
 
 const describeMeasure = (t: TFunction<"config">, measure: RelayUnitsMeasure, path: string) => {
 	switch (measure) {
