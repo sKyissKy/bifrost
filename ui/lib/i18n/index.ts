@@ -22,7 +22,7 @@ export const SUPPORTED_LOCALES = [
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]["code"];
 
-export const DEFAULT_LOCALE: SupportedLocale = "en";
+export const DEFAULT_LOCALE: SupportedLocale = "zh-CN";
 
 const supportedLocaleCodes: readonly string[] = SUPPORTED_LOCALES.map((locale) => locale.code);
 
@@ -38,6 +38,13 @@ export function getLocale(): SupportedLocale {
 // The language detector persists the choice to localStorage on every change.
 export async function changeLocale(locale: SupportedLocale): Promise<SupportedLocale> {
 	await i18n.changeLanguage(locale);
+	if (typeof window !== "undefined" && typeof window.localStorage?.setItem === "function") {
+		try {
+			window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+		} catch {
+			// Ignore storage quota or private-mode errors
+		}
+	}
 	return getLocale();
 }
 
@@ -59,6 +66,16 @@ function syncDocumentLanguage() {
 
 let ready: Promise<unknown> = Promise.resolve();
 
+const storedLocale =
+	typeof window !== "undefined" && typeof window.localStorage?.getItem === "function"
+		? window.localStorage.getItem(LOCALE_STORAGE_KEY)
+		: null;
+const initialLocale = isSupportedLocale(storedLocale)
+	? storedLocale
+	: import.meta.env.MODE === "test"
+		? undefined
+		: DEFAULT_LOCALE;
+
 if (!i18n.isInitialized) {
 	i18n.on("languageChanged", syncDocumentLanguage);
 	ready = i18n
@@ -67,6 +84,7 @@ if (!i18n.isInitialized) {
 		.use(initReactI18next)
 		.init({
 			resources,
+			lng: initialLocale,
 			// English is bundled; other languages come from lazyCatalogBackend.
 			partialBundledLanguages: true,
 			ns: [...NAMESPACES],
@@ -74,7 +92,7 @@ if (!i18n.isInitialized) {
 			// Namespaces are chosen via useTranslation(ns) or { ns }, never a "ns:key" prefix.
 			// Keep in sync with CustomTypeOptions in i18next.d.ts.
 			nsSeparator: false,
-			fallbackLng: DEFAULT_LOCALE,
+			fallbackLng: "en",
 			supportedLngs: [...supportedLocaleCodes],
 			nonExplicitSupportedLngs: false,
 			load: "currentOnly",
@@ -82,7 +100,7 @@ if (!i18n.isInitialized) {
 				escapeValue: false,
 			},
 			detection: {
-				order: ["localStorage", "navigator"],
+				order: ["localStorage"],
 				lookupLocalStorage: LOCALE_STORAGE_KEY,
 				caches: ["localStorage"],
 			},
