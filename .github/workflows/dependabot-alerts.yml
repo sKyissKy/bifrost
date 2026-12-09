@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   create-issues:
+    if: github.repository == 'maximhq/bifrost'
     runs-on: builder-8-32
     steps:
       - name: Harden Runner

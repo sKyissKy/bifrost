@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   i18n-check:
+    if: github.repository == 'maximhq/bifrost'
     name: Hardcoded strings and locale catalogs
     runs-on: builder-8-32
     timeout-minutes: 10

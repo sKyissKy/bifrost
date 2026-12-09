@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   realtime-fake:
+    if: github.repository == 'maximhq/bifrost'
     name: Realtime (fake upstreams)
     runs-on: builder-8-32
     timeout-minutes: 15
@@ -55,6 +56,7 @@ jobs:
             tmp/realtime-gateway.log
 
   realtime-real:
+    if: github.repository == 'maximhq/bifrost'
     name: Realtime (real providers)
     runs-on: builder-8-32
     timeout-minutes: 20
@@ -97,6 +99,7 @@ jobs:
             tmp/realtime-gateway.log
 
   realtime-long:
+    if: github.repository == 'maximhq/bifrost'
     name: Realtime (long sessions, real providers)
     runs-on: builder-8-32
     timeout-minutes: 45

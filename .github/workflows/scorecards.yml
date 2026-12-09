@@ -19,6 +19,7 @@ permissions: read-all
 
 jobs:
   analysis:
+    if: github.repository == 'maximhq/bifrost'
     name: Scorecard analysis
     runs-on: builder-8-32
     permissions:
